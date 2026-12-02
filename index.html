@@ -1,0 +1,1336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VOID // DAILY</title>
+  <style>
+    :root {
+      --bg-void: #050505;
+      --bg-surface: #0d0d0d;
+      --bg-elevated: #161616;
+      --bg-hover: #222222;
+      --border-subtle: #262626;
+      --border-strong: #404040;
+      --text-primary: #ffffff;
+      --text-secondary: #a3a3a3;
+      --text-muted: #525252;
+      --accent: #ffffff;
+      --accent-inverse: #050505;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-void);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* HEADER & NAVIGATION */
+    header {
+      border-bottom: 1px solid var(--border-subtle);
+      background-color: var(--bg-void);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .brand {
+      font-family: var(--font-mono);
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      cursor: pointer;
+    }
+
+    .brand span {
+      background: var(--text-primary);
+      color: var(--bg-void);
+      padding: 0.1rem 0.4rem;
+      font-size: 0.75rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 0.45rem 0.8rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .nav-btn:hover {
+      color: var(--text-primary);
+      border-color: var(--border-subtle);
+    }
+
+    .nav-btn.active {
+      color: var(--accent-inverse);
+      background: var(--accent);
+      font-weight: 700;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .icon-btn {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      padding: 0.45rem 0.75rem;
+      cursor: pointer;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      transition: border-color 0.15s;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--text-primary);
+    }
+
+    /* MAIN LAYOUT */
+    main {
+      max-width: 960px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 4rem;
+      flex: 1;
+    }
+
+    .view-section {
+      display: none;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .view-section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* TYPOGRAPHY & BANNERS */
+    .meta-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border-subtle);
+      margin-bottom: 2rem;
+    }
+
+    h1 {
+      font-size: clamp(1.75rem, 4vw, 2.5rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin-bottom: 0.75rem;
+    }
+
+    .subtitle {
+      color: var(--text-secondary);
+      font-size: 1rem;
+      max-width: 600px;
+      margin-bottom: 2rem;
+    }
+
+    /* CARDS & PANELS */
+    .panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      padding: 2rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.25rem;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    /* BUTTONS */
+    .btn-primary {
+      background: var(--text-primary);
+      color: var(--bg-void);
+      border: 1px solid var(--text-primary);
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      padding: 0.85rem 1.5rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn-primary:hover {
+      background: transparent;
+      color: var(--text-primary);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 0.75rem 1.25rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--text-primary);
+      background: var(--bg-elevated);
+    }
+
+    /* DAILY CHALLENGE SPECIFIC */
+    .challenge-tag {
+      display: inline-block;
+      border: 1px solid var(--border-strong);
+      padding: 0.2rem 0.6rem;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 1rem;
+      color: var(--text-secondary);
+    }
+
+    .challenge-prompt {
+      font-size: clamp(1.35rem, 3vw, 1.85rem);
+      font-weight: 700;
+      margin-bottom: 1.25rem;
+      line-height: 1.3;
+    }
+
+    textarea.log-input {
+      width: 100%;
+      background: var(--bg-void);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 0.95rem;
+      padding: 1rem;
+      min-height: 100px;
+      margin-bottom: 1rem;
+      resize: vertical;
+    }
+
+    textarea.log-input:focus {
+      outline: none;
+      border-color: var(--text-primary);
+    }
+
+    .action-row {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .status-badge {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      padding: 0.4rem 0.8rem;
+      border: 1px solid var(--text-primary);
+      background: var(--bg-elevated);
+      display: none;
+    }
+
+    .status-badge.visible {
+      display: inline-block;
+    }
+
+    /* ARCHIVE GRID */
+    .archive-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1rem;
+    }
+
+    .archive-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      padding: 1.25rem;
+      cursor: pointer;
+      transition: border-color 0.15s, transform 0.15s;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .archive-card:hover {
+      border-color: var(--text-primary);
+      transform: translateY(-2px);
+    }
+
+    .archive-card.completed {
+      border-left: 3px solid var(--text-primary);
+    }
+
+    .archive-top {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      margin-bottom: 0.75rem;
+    }
+
+    .archive-title {
+      font-weight: 600;
+      font-size: 0.95rem;
+      margin-bottom: 1rem;
+    }
+
+    /* BOREDOM PROTOCOL (RANDOM GENERATOR) */
+    .boredom-box {
+      text-align: center;
+      padding: 3rem 1.5rem;
+      border: 1px solid var(--border-strong);
+      background: linear-gradient(180deg, var(--bg-surface) 0%, var(--bg-void) 100%);
+    }
+
+    .boredom-category {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    .boredom-text {
+      font-size: clamp(1.3rem, 3vw, 1.9rem);
+      font-weight: 700;
+      max-width: 650px;
+      margin: 0 auto 2rem;
+      min-height: 4.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .filter-pills {
+      display: flex;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      background: var(--bg-void);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      padding: 0.35rem 0.75rem;
+      cursor: pointer;
+    }
+
+    .pill.active {
+      border-color: var(--text-primary);
+      color: var(--text-primary);
+    }
+
+    /* MINI GAMES HUB (NYT STYLE) */
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .game-launcher {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      padding: 1.5rem;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .game-launcher:hover, .game-launcher.active-game {
+      border-color: var(--text-primary);
+      background: var(--bg-elevated);
+    }
+
+    .game-launcher h3 {
+      font-family: var(--font-mono);
+      font-size: 1.1rem;
+      margin-bottom: 0.4rem;
+      text-transform: uppercase;
+    }
+
+    .game-launcher p {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    /* GAME 1: CIPHER (5-LETTER WORD DEDUCTION) */
+    .cipher-board {
+      display: grid;
+      grid-template-rows: repeat(6, 1fr);
+      gap: 6px;
+      max-width: 300px;
+      margin: 1.5rem auto;
+    }
+
+    .cipher-row {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+    }
+
+    .cipher-tile {
+      aspect-ratio: 1;
+      border: 1px solid var(--border-strong);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 1.4rem;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .cipher-tile.correct {
+      background: var(--text-primary);
+      color: var(--bg-void);
+      border-color: var(--text-primary);
+    }
+
+    .cipher-tile.present {
+      background: #404040;
+      color: var(--text-primary);
+      border-color: #737373;
+    }
+
+    .cipher-tile.absent {
+      background: #121212;
+      color: #525252;
+      border-color: #262626;
+    }
+
+    .cipher-controls {
+      display: flex;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+
+    .cipher-input {
+      background: var(--bg-void);
+      border: 1px solid var(--text-primary);
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 1.1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      padding: 0.6rem 1rem;
+      width: 180px;
+      text-align: center;
+    }
+
+    /* GAME 2: GRIDLOCK (CONNECTIONS STYLE) */
+    .connections-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin: 1.5rem 0;
+    }
+
+    .conn-word {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 1.1rem 0.5rem;
+      text-align: center;
+      cursor: pointer;
+      text-transform: uppercase;
+      user-select: none;
+      transition: all 0.1s;
+    }
+
+    .conn-word.selected {
+      background: var(--text-primary);
+      color: var(--bg-void);
+      border-color: var(--text-primary);
+    }
+
+    .solved-group {
+      background: var(--text-primary);
+      color: var(--bg-void);
+      padding: 1rem;
+      margin-bottom: 8px;
+      text-align: center;
+      font-family: var(--font-mono);
+    }
+
+    .solved-group strong {
+      display: block;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+    }
+
+    .solved-group span {
+      font-size: 0.8rem;
+    }
+
+    /* GAME 3: REFLEX (SPEED & FOCUS TEST) */
+    .reflex-pad {
+      height: 220px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-void);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      user-select: none;
+      margin: 1.5rem 0;
+      font-family: var(--font-mono);
+      text-align: center;
+      padding: 1rem;
+    }
+
+    .reflex-pad.ready {
+      background: var(--text-primary);
+      color: var(--bg-void);
+    }
+
+    .reflex-pad.waiting {
+      background: #141414;
+      color: var(--text-secondary);
+    }
+
+    /* MODAL (STATS & HOW TO PLAY) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.85);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+      padding: 1rem;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--bg-surface);
+      border: 1px solid var(--text-primary);
+      max-width: 480px;
+      width: 100%;
+      padding: 2rem;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 0.75rem;
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      text-align: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .stat-box {
+      border: 1px solid var(--border-subtle);
+      padding: 1rem 0.5rem;
+      background: var(--bg-void);
+    }
+
+    .stat-num {
+      font-family: var(--font-mono);
+      font-size: 1.75rem;
+      font-weight: 800;
+    }
+
+    .stat-label {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+    }
+
+    footer {
+      border-top: 1px solid var(--border-subtle);
+      padding: 1.5rem;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 600px) {
+      .connections-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .nav-container {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP NAVIGATION -->
+  <header>
+    <div class="nav-container">
+      <div class="brand" onclick="switchView('daily')">
+        VOID <span>DAILY</span>
+      </div>
+
+      <nav class="nav-links">
+        <button class="nav-btn active" data-view="daily" onclick="switchView('daily')">Daily Micro</button>
+        <button class="nav-btn" data-view="archive" onclick="switchView('archive')">Archive</button>
+        <button class="nav-btn" data-view="boredom" onclick="switchView('boredom')">Kill Boredom</button>
+        <button class="nav-btn" data-view="games" onclick="switchView('games')">Mind Games</button>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" onclick="openModal('statsModal')">Stats</button>
+        <button class="icon-btn" onclick="openModal('helpModal')">?</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- META STATUS BAR -->
+    <div class="meta-bar">
+      <span id="currentDateDisplay">LOADING DATE...</span>
+      <span>NEXT RESET IN <strong id="countdownTimer" style="color: #fff;">00:00:00</strong></span>
+    </div>
+
+    <!-- ==========================================
+         VIEW 1: DAILY MICRO CHALLENGE
+         ========================================== -->
+    <section id="view-daily" class="view-section active">
+      <h1>Daily Micro Challenge</h1>
+      <p class="subtitle">One deliberate action every 24 hours. Complete it in the real world, log your proof, and maintain your streak.</p>
+
+      <div class="panel">
+        <div class="panel-header">
+          <span id="challengeNumberLabel">CHALLENGE #001</span>
+          <span id="viewingArchiveNotice" style="color: #fff; display: none;">ARCHIVE MODE</span>
+        </div>
+
+        <div class="challenge-tag" id="challengeCategory">FOCUS</div>
+        <div class="challenge-prompt" id="challengePromptText">Loading today's directive...</div>
+        <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1.5rem;" id="challengeHintText"></p>
+
+        <textarea id="challengeNotes" class="log-input" placeholder="Optional: Log what happened, what you made, or your thoughts..."></textarea>
+
+        <div class="action-row">
+          <button class="btn-primary" id="completeChallengeBtn" onclick="toggleChallengeComplete()">Mark Complete</button>
+          <button class="btn-secondary" onclick="shareChallengeResult()">Copy Share Card</button>
+          <button class="btn-secondary" id="returnTodayBtn" style="display: none;" onclick="loadTodayChallenge()">Back to Today</button>
+          <span class="status-badge" id="shareFeedback">COPIED TO CLIPBOARD</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         VIEW 2: ARCHIVE
+         ========================================== -->
+    <section id="view-archive" class="view-section">
+      <h1>Challenge Archive</h1>
+      <p class="subtitle">Missed a day? Select any previous directive below to complete it retroactively.</p>
+      <div class="archive-grid" id="archiveGrid"></div>
+    </section>
+
+    <!-- ==========================================
+         VIEW 3: KILL BOREDOM PROTOCOL
+         ========================================== -->
+    <section id="view-boredom" class="view-section">
+      <h1>Kill Boredom Protocol</h1>
+      <p class="subtitle">Zero-friction prompts when your brain is idle and you refuse to doomscroll.</p>
+
+      <div class="filter-pills">
+        <button class="pill active" onclick="setBoredomFilter('ALL', this)">ALL</button>
+        <button class="pill" onclick="setBoredomFilter('5-MIN', this)">5-MIN QUICK</button>
+        <button class="pill" onclick="setBoredomFilter('CREATIVE', this)">CREATIVE</button>
+        <button class="pill" onclick="setBoredomFilter('PHYSICAL', this)">OFFLINE / PHYSICAL</button>
+        <button class="pill" onclick="setBoredomFilter('RABBIT HOLE', this)">DEEP DIVE</button>
+      </div>
+
+      <div class="boredom-box">
+        <div class="boredom-category" id="boredomCatLabel">READY</div>
+        <div class="boredom-text" id="boredomPromptDisplay">Press below to generate an immediate objective.</div>
+        <div style="display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap;">
+          <button class="btn-primary" onclick="generateBoredomPrompt()">Generate Directive</button>
+          <button class="btn-secondary" onclick="copyBoredomPrompt()">Copy Prompt</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         VIEW 4: MIND GAMES (NYT STYLE SUITE)
+         ========================================== -->
+    <section id="view-games" class="view-section">
+      <h1>Daily Mind Games</h1>
+      <p class="subtitle">Sharp, monochrome logic and reflex puzzles. New puzzles unlock daily.</p>
+
+      <div class="games-grid">
+        <div class="game-launcher active-game" id="launcher-cipher" onclick="selectMiniGame('cipher')">
+          <h3>01 // CIPHER</h3>
+          <p>Deduce the hidden 5-letter tactical word in 6 attempts.</p>
+        </div>
+        <div class="game-launcher" id="launcher-gridlock" onclick="selectMiniGame('gridlock')">
+          <h3>02 // GRIDLOCK</h3>
+          <p>Group 16 words into 4 hidden conceptual categories.</p>
+        </div>
+        <div class="game-launcher" id="launcher-reflex" onclick="selectMiniGame('reflex')">
+          <h3>03 // BLACKOUT</h3>
+          <p>Test your raw reaction speed in milliseconds.</p>
+        </div>
+      </div>
+
+      <!-- GAME 1: CIPHER -->
+      <div id="game-cipher" class="panel">
+        <div class="panel-header">
+          <span>CIPHER // 5-LETTER DEDUCTION</span>
+          <span id="cipherStatus">ATTEMPT 1 OF 6</span>
+        </div>
+        <p style="text-align: center; font-size: 0.85rem; color: var(--text-secondary);">
+          <strong>WHITE</strong> = Right spot &nbsp;|&nbsp; <strong>GRAY</strong> = Wrong spot &nbsp;|&nbsp; <strong>DARK</strong> = Not in word
+        </p>
+        <div class="cipher-board" id="cipherBoard"></div>
+        <div class="cipher-controls" id="cipherControls">
+          <input type="text" id="cipherInput" class="cipher-input" maxlength="5" placeholder="GUESS" />
+          <button class="btn-primary" onclick="submitCipherGuess()">Enter</button>
+        </div>
+        <p id="cipherMessage" style="text-align: center; font-family: var(--font-mono); margin-top: 1rem; font-size: 0.9rem;"></p>
+      </div>
+
+      <!-- GAME 2: GRIDLOCK (CONNECTIONS) -->
+      <div id="game-gridlock" class="panel" style="display: none;">
+        <div class="panel-header">
+          <span>GRIDLOCK // FIND 4 GROUPS OF 4</span>
+          <span>MISTAKES LEFT: <strong id="gridlockMistakes" style="color:#fff;">4</strong></span>
+        </div>
+        <div id="solvedGroupsContainer"></div>
+        <div class="connections-grid" id="connectionsGrid"></div>
+        <div class="action-row" style="justify-content: center; margin-top: 1rem;">
+          <button class="btn-secondary" onclick="deselectAllGridlock()">Deselect All</button>
+          <button class="btn-primary" onclick="submitGridlockGroup()">Submit Group</button>
+        </div>
+        <p id="gridlockMessage" style="text-align: center; font-family: var(--font-mono); margin-top: 1rem; font-size: 0.85rem;"></p>
+      </div>
+
+      <!-- GAME 3: BLACKOUT (REFLEX) -->
+      <div id="game-reflex" class="panel" style="display: none;">
+        <div class="panel-header">
+          <span>BLACKOUT // REACTION TEST</span>
+          <span>BEST: <strong id="bestReflexScore" style="color:#fff;">--</strong> ms</span>
+        </div>
+        <div class="reflex-pad" id="reflexPad" onclick="handleReflexClick()">
+          <strong style="font-size: 1.25rem; letter-spacing: 0.05em;">CLICK TO START</strong>
+          <span style="font-size: 0.8rem; color: var(--text-secondary); margin-top: 0.5rem;">Wait for the screen to flash pure white, then click immediately.</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    VOID // DAILY &mdash; BUILT FOR FOCUS. DATA SAVED LOCALLY IN YOUR BROWSER.
+  </footer>
+
+  <!-- STATS MODAL -->
+  <div class="modal-backdrop" id="statsModal" onclick="closeModalOnBackdrop(event, 'statsModal')">
+    <div class="modal">
+      <div class="modal-header">
+        <strong style="font-family: var(--font-mono); letter-spacing: 0.1em;">OPERATIVE STATS</strong>
+        <button class="icon-btn" onclick="closeModal('statsModal')">X</button>
+      </div>
+      <div class="stats-row">
+        <div class="stat-box">
+          <div class="stat-num" id="statCompleted">0</div>
+          <div class="stat-label">Completed</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num" id="statStreak">0</div>
+          <div class="stat-label">Day Streak</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num" id="statCipherWins">0</div>
+          <div class="stat-label">Cipher Wins</div>
+        </div>
+      </div>
+      <p style="font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 1rem;">
+        Your progress is stored directly in your browser's local storage. Clearing site data will reset your record.
+      </p>
+      <button class="btn-secondary" style="width: 100%;" onclick="resetAllData()">Reset All Progress</button>
+    </div>
+  </div>
+
+  <!-- HELP MODAL -->
+  <div class="modal-backdrop" id="helpModal" onclick="closeModalOnBackdrop(event, 'helpModal')">
+    <div class="modal">
+      <div class="modal-header">
+        <strong style="font-family: var(--font-mono); letter-spacing: 0.1em;">SYSTEM GUIDE</strong>
+        <button class="icon-btn" onclick="closeModal('helpModal')">X</button>
+      </div>
+      <p style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 1rem;">
+        <strong style="color:#fff;">1. Daily Micro Challenge:</strong> Automatically updates every 24 hours at midnight local time. Complete the task and log your notes.
+      </p>
+      <p style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 1rem;">
+        <strong style="color:#fff;">2. Archive:</strong> Every past challenge unlocks automatically as days pass. You can play any older challenge at any time.
+      </p>
+      <p style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 1rem;">
+        <strong style="color:#fff;">3. Kill Boredom:</strong> Instant, randomized micro-missions filtered by time and energy.
+      </p>
+      <p style="font-size: 0.9rem; color: var(--text-secondary);">
+        <strong style="color:#fff;">4. Mind Games:</strong> Daily word deduction (Cipher), category grouping (Gridlock), and reaction speed (Blackout).
+      </p>
+    </div>
+  </div>
+
+  <script>
+    /* ==========================================================================
+       1. CHALLENGE DATABASE (Cycles automatically every 24 hours)
+       ========================================================================== */
+    const CHALLENGES = [
+      { category: "OBSERVATION", prompt: "Take a photo of an interesting shadow or architectural angle you normally walk past.", hint: "Look up or down instead of straight ahead." },
+      { category: "DIGITAL HYGIENE", prompt: "Delete 15 useless screenshots, blurry photos, or unused apps from your phone.", hint: "Sort your camera roll by 'Screenshots' to make it fast." },
+      { category: "CREATIVITY", prompt: "Write a complete story in exactly 6 words.", hint: "Example: 'For sale: baby shoes, never worn.'" },
+      { category: "FOCUS", prompt: "Sit in complete silence with zero screens or music for 10 full minutes.", hint: "Set a timer, put your phone in another room, and just let your mind wander." },
+      { category: "SOCIAL", prompt: "Send a voice note or text to someone you haven't spoken to in over 6 months.", hint: "No agenda needed—just tell them what reminded you of them." },
+      { category: "LEARNING", prompt: "Read one random Wikipedia article from start to finish and summarize it in one sentence.", hint: "Click 'Random Article' on Wikipedia's sidebar." },
+      { category: "ENVIRONMENT", prompt: "Clear and wipe down one surface in your room until nothing is on it except essentials.", hint: "Your desk, nightstand, or bathroom counter." },
+      { category: "DISCIPLINE", prompt: "Do your hardest or most avoided 15-minute task before checking any social media.", hint: "Momentum beats motivation." },
+      { category: "CURIOSITY", prompt: "Listen to a full album from a music genre you rarely explore.", hint: "Try jazz, ambient electronic, classical, or afrobeat." },
+      { category: "MEMORY", prompt: "Write down 3 specific things that happened today that you would otherwise forget by next week.", hint: "Small details count the most." },
+      { category: "OFFLINE", prompt: "Go for a 20-minute walk without headphones or looking at your phone.", hint: "Pay attention to ambient sounds and street details." },
+      { category: "SKILL", prompt: "Learn how to tie one practical knot (like a bowline or clove hitch) using a shoelace.", hint: "Practice until you can tie it with your eyes closed." },
+      { category: "MINIMALISM", prompt: "Find one physical item you haven't used in a year and put it in a donate/trash bag.", hint: "If you wouldn't buy it again today, let it go." },
+      { category: "GRATITUDE", prompt: "Write down the name of someone who helped you in the past and list why.", hint: "Bonus: actually tell them." }
+    ];
+
+    /* ==========================================================================
+       2. BOREDOM GENERATOR DATA
+       ========================================================================== */
+    const BOREDOM_PROMPTS = [
+      { cat: "5-MIN", text: "Do as many pushups or bodyweight squats as you can with strict form in one set." },
+      { cat: "5-MIN", text: "Close your eyes and try to draw your bedroom floorplan from memory on paper." },
+      { cat: "5-MIN", text: "Learn how to say 'I am a shadow in the night' in three different languages." },
+      { cat: "CREATIVE", text: "Invent a brand name, logo sketch, and 1-sentence pitch for a fictional futuristic company." },
+      { cat: "CREATIVE", text: "Write a 4-line haiku about whatever object is directly to your left." },
+      { cat: "CREATIVE", text: "Redesign the worst app icon on your phone screen on a piece of paper." },
+      { cat: "PHYSICAL", text: "Drink a full glass of ice-cold water and stretch your neck, shoulders, and hamstrings." },
+      { cat: "PHYSICAL", text: "Organize your cables, chargers, or backpack pockets right now." },
+      { cat: "PHYSICAL", text: "Step outside for 5 minutes and identify 5 distinct sounds you can hear." },
+      { cat: "RABBIT HOLE", text: "Look up the 'Voynich Manuscript' and read about why nobody has cracked its code." },
+      { cat: "RABBIT HOLE", text: "Search 'Point Nemo' on a map and read about the loneliest place on Earth." },
+      { cat: "RABBIT HOLE", text: "Research how mechanical watches keep time without a battery." }
+    ];
+
+    /* ==========================================================================
+       3. DAILY ROTATION & DATE MATH
+       ========================================================================== */
+    // Anchor date: Jan 1, 2026
+    const EPOCH_START = new Date(2026, 0, 1).getTime();
+    const MS_PER_DAY = 1000 * 60 * 60 * 24;
+
+    function getTodayDayIndex() {
+      const now = new Date();
+      const localMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+      const diff = Math.floor((localMidnight - EPOCH_START) / MS_PER_DAY);
+      return Math.max(0, diff);
+    }
+
+    function getChallengeForDayIndex(dayIndex) {
+      const item = CHALLENGES[dayIndex % CHALLENGES.length];
+      const dateObj = new Date(EPOCH_START + dayIndex * MS_PER_DAY);
+      const dateStr = dateObj.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+      return {
+        dayIndex,
+        number: String(dayIndex + 1).padStart(3, '0'),
+        dateStr,
+        ...item
+      };
+    }
+
+    /* ==========================================================================
+       4. LOCAL STORAGE STATE MANAGEMENT
+       ========================================================================== */
+    let appState = JSON.parse(localStorage.getItem('voidDailyState')) || {
+      completedDays: {}, // { "0": { completed: true, note: "..." } }
+      cipherWins: 0,
+      bestReflex: null
+    };
+
+    function saveState() {
+      localStorage.setItem('voidDailyState', JSON.stringify(appState));
+      updateStatsUI();
+    }
+
+    let activeDayIndex = getTodayDayIndex();
+
+    function renderChallenge(dayIndex) {
+      activeDayIndex = dayIndex;
+      const todayIdx = getTodayDayIndex();
+      const data = getChallengeForDayIndex(dayIndex);
+      const saved = appState.completedDays[dayIndex] || { completed: false, note: "" };
+
+      document.getElementById('challengeNumberLabel').textContent = `CHALLENGE #${data.number} // ${data.dateStr}`;
+      document.getElementById('challengeCategory').textContent = data.category;
+      document.getElementById('challengePromptText').textContent = data.prompt;
+      document.getElementById('challengeHintText').textContent = `TIP: ${data.hint}`;
+      document.getElementById('challengeNotes').value = saved.note || "";
+
+      const btn = document.getElementById('completeChallengeBtn');
+      if (saved.completed) {
+        btn.textContent = "COMPLETED ✓";
+        btn.style.background = "transparent";
+        btn.style.color = "#fff";
+      } else {
+        btn.textContent = "MARK COMPLETE";
+        btn.style.background = "#fff";
+        btn.style.color = "#050505";
+      }
+
+      const isArchive = dayIndex !== todayIdx;
+      document.getElementById('viewingArchiveNotice').style.display = isArchive ? 'inline' : 'none';
+      document.getElementById('returnTodayBtn').style.display = isArchive ? 'inline-block' : 'none';
+    }
+
+    function toggleChallengeComplete() {
+      const note = document.getElementById('challengeNotes').value.trim();
+      const current = appState.completedDays[activeDayIndex] || { completed: false, note: "" };
+      appState.completedDays[activeDayIndex] = {
+        completed: !current.completed,
+        note: note
+      };
+      saveState();
+      renderChallenge(activeDayIndex);
+      renderArchive();
+    }
+
+    // Auto-save note as user types
+    document.getElementById('challengeNotes').addEventListener('input', (e) => {
+      const current = appState.completedDays[activeDayIndex] || { completed: false, note: "" };
+      current.note = e.target.value;
+      appState.completedDays[activeDayIndex] = current;
+      saveState();
+    });
+
+    function loadTodayChallenge() {
+      renderChallenge(getTodayDayIndex());
+    }
+
+    function shareChallengeResult() {
+      const data = getChallengeForDayIndex(activeDayIndex);
+      const isDone = appState.completedDays[activeDayIndex]?.completed ? "COMPLETED [■]" : "IN PROGRESS [□]";
+      const text = `VOID // DAILY #${data.number}\nCategory: ${data.category}\nStatus: ${isDone}\n"${data.prompt}"`;
+      navigator.clipboard.writeText(text);
+      const badge = document.getElementById('shareFeedback');
+      badge.classList.add('visible');
+      setTimeout(() => badge.classList.remove('visible'), 2500);
+    }
+
+    /* ==========================================================================
+       5. ARCHIVE RENDERER
+       ========================================================================== */
+    function renderArchive() {
+      const grid = document.getElementById('archiveGrid');
+      grid.innerHTML = "";
+      const todayIdx = getTodayDayIndex();
+
+      // Show up to 30 past days (plus today) in reverse chronological order
+      const startIdx = Math.max(0, todayIdx - 30);
+      for (let i = todayIdx; i >= startIdx; i--) {
+        const item = getChallengeForDayIndex(i);
+        const isDone = appState.completedDays[i]?.completed;
+        const card = document.createElement('div');
+        card.className = `archive-card ${isDone ? 'completed' : ''}`;
+        card.onclick = () => {
+          renderChallenge(i);
+          switchView('daily');
+        };
+        card.innerHTML = `
+          <div>
+            <div class="archive-top">
+              <span>#${item.number} &bull; ${item.category}</span>
+              <span>${isDone ? '✓ DONE' : (i === todayIdx ? 'TODAY' : 'OPEN')}</span>
+            </div>
+            <div class="archive-title">${item.prompt}</div>
+          </div>
+          <div style="font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-muted);">${item.dateStr}</div>
+        `;
+        grid.appendChild(card);
+      }
+    }
+
+    /* ==========================================================================
+       6. BOREDOM PROTOCOL
+       ========================================================================== */
+    let currentBoredomFilter = 'ALL';
+
+    function setBoredomFilter(cat, el) {
+      currentBoredomFilter = cat;
+      document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+      el.classList.add('active');
+      generateBoredomPrompt();
+    }
+
+    function generateBoredomPrompt() {
+      const pool = currentBoredomFilter === 'ALL'
+        ? BOREDOM_PROMPTS
+        : BOREDOM_PROMPTS.filter(p => p.cat === currentBoredomFilter);
+      const chosen = pool[Math.floor(Math.random() * pool.length)];
+      document.getElementById('boredomCatLabel').textContent = `DIRECTIVE // ${chosen.cat}`;
+      document.getElementById('boredomPromptDisplay').textContent = chosen.text;
+    }
+
+    function copyBoredomPrompt() {
+      const text = document.getElementById('boredomPromptDisplay').textContent;
+      navigator.clipboard.writeText(text);
+      document.getElementById('boredomCatLabel').textContent = "COPIED TO CLIPBOARD";
+    }
+
+    /* ==========================================================================
+       7. MIND GAMES SUITE
+       ========================================================================== */
+    function selectMiniGame(gameId) {
+      ['cipher', 'gridlock', 'reflex'].forEach(g => {
+        document.getElementById(`game-${g}`).style.display = g === gameId ? 'block' : 'none';
+        document.getElementById(`launcher-${g}`).classList.toggle('active-game', g === gameId);
+      });
+    }
+
+    // --- GAME 1: CIPHER (5-Letter Word Deduction) ---
+    const CIPHER_WORDS = ["NIGHT", "SHADE", "GHOST", "STEAL", "WATCH", "CRIME", "CLOAK", "PULSE", "DRIFT", "STONE", "FLINT", "SPARK", "VAULT", "CRYPT"];
+    const targetCipherWord = CIPHER_WORDS[getTodayDayIndex() % CIPHER_WORDS.length];
+    let cipherGuesses = [];
+    let cipherGameOver = false;
+
+    function initCipherBoard() {
+      const board = document.getElementById('cipherBoard');
+      board.innerHTML = "";
+      for (let r = 0; r < 6; r++) {
+        const row = document.createElement('div');
+        row.className = 'cipher-row';
+        for (let c = 0; c < 5; c++) {
+          const tile = document.createElement('div');
+          tile.className = 'cipher-tile';
+          tile.id = `tile-${r}-${c}`;
+          row.appendChild(tile);
+        }
+        board.appendChild(row);
+      }
+    }
+
+    function submitCipherGuess() {
+      if (cipherGameOver) return;
+      const input = document.getElementById('cipherInput');
+      const guess = input.value.toUpperCase().trim();
+      const msg = document.getElementById('cipherMessage');
+
+      if (guess.length !== 5 || !/^[A-Z]+$/.test(guess)) {
+        msg.textContent = "ENTER A VALID 5-LETTER WORD.";
+        return;
+      }
+
+      msg.textContent = "";
+      const rowIdx = cipherGuesses.length;
+      cipherGuesses.push(guess);
+      input.value = "";
+
+      for (let i = 0; i < 5; i++) {
+        const tile = document.getElementById(`tile-${rowIdx}-${i}`);
+        tile.textContent = guess[i];
+        if (guess[i] === targetCipherWord[i]) {
+          tile.classList.add('correct');
+        } else if (targetCipherWord.includes(guess[i])) {
+          tile.classList.add('present');
+        } else {
+          tile.classList.add('absent');
+        }
+      }
+
+      if (guess === targetCipherWord) {
+        cipherGameOver = true;
+        msg.textContent = `CIPHER CRACKED IN ${cipherGuesses.length}/6 ATTEMPTS.`;
+        appState.cipherWins += 1;
+        saveState();
+      } else if (cipherGuesses.length >= 6) {
+        cipherGameOver = true;
+        msg.textContent = `FAILED. THE WORD WAS ${targetCipherWord}.`;
+      } else {
+        document.getElementById('cipherStatus').textContent = `ATTEMPT ${cipherGuesses.length + 1} OF 6`;
+      }
+    }
+
+    document.getElementById('cipherInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') submitCipherGuess();
+    });
+
+    // --- GAME 2: GRIDLOCK (Connections Style) ---
+    const GRIDLOCK_PUZZLES = [
+      [
+        { title: "THINGS IN THE SKY AT NIGHT", words: ["MOON", "SATELLITE", "BAT", "OWL"] },
+        { title: "SHADES OF BLACK", words: ["OBSIDIAN", "ONYX", "CHARCOAL", "JET"] },
+        { title: "DETECTIVE TOOLS", words: ["LENS", "CIPHER", "CLUE", "ALIBI"] },
+        { title: "SILENT ACTIONS", words: ["CREEP", "GLIDE", "LURK", "STALK"] }
+      ],
+      [
+        { title: "CHESS PIECES", words: ["KNIGHT", "ROOK", "BISHOP", "PAWN"] },
+        { title: "KEYBOARD KEYS", words: ["SHIFT", "CTRL", "ESCAPE", "ENTER"] },
+        { title: "WEATHER PHENOMENA", words: ["FOG", "THUNDER", "ECLIPSE", "SQUALL"] },
+        { title: "CARD GAMES", words: ["POKER", "BRIDGE", "SPADES", "HEARTS"] }
+      ]
+    ];
+
+    const todayGridlock = GRIDLOCK_PUZZLES[getTodayDayIndex() % GRIDLOCK_PUZZLES.length];
+    let remainingWords = todayGridlock.flatMap(g => g.words).sort(() => Math.random() - 0.5);
+    let selectedWords = [];
+    let gridlockMistakes = 4;
+
+    function renderGridlock() {
+      const grid = document.getElementById('connectionsGrid');
+      grid.innerHTML = "";
+      remainingWords.forEach(word => {
+        const btn = document.createElement('div');
+        btn.className = `conn-word ${selectedWords.includes(word) ? 'selected' : ''}`;
+        btn.textContent = word;
+        btn.onclick = () => toggleGridlockWord(word);
+        grid.appendChild(btn);
+      });
+    }
+
+    function toggleGridlockWord(word) {
+      if (gridlockMistakes <= 0) return;
+      if (selectedWords.includes(word)) {
+        selectedWords = selectedWords.filter(w => w !== word);
+      } else if (selectedWords.length < 4) {
+        selectedWords.push(word);
+      }
+      renderGridlock();
+    }
+
+    function deselectAllGridlock() {
+      selectedWords = [];
+      renderGridlock();
+    }
+
+    function submitGridlockGroup() {
+      const msg = document.getElementById('gridlockMessage');
+      if (selectedWords.length !== 4) {
+        msg.textContent = "SELECT EXACTLY 4 WORDS.";
+        return;
+      }
+
+      const matchedGroup = todayGridlock.find(group =>
+        group.words.every(w => selectedWords.includes(w))
+      );
+
+      if (matchedGroup) {
+        const container = document.getElementById('solvedGroupsContainer');
+        const banner = document.createElement('div');
+        banner.className = 'solved-group';
+        banner.innerHTML = `<strong>${matchedGroup.title}</strong><span>${matchedGroup.words.join(', ')}</span>`;
+        container.appendChild(banner);
+
+        remainingWords = remainingWords.filter(w => !selectedWords.includes(w));
+        selectedWords = [];
+        msg.textContent = remainingWords.length === 0 ? "ALL GROUPS SOLVED." : "MATCH CONFIRMED.";
+        renderGridlock();
+      } else {
+        gridlockMistakes--;
+        document.getElementById('gridlockMistakes').textContent = gridlockMistakes;
+        msg.textContent = gridlockMistakes === 0 ? "OUT OF ATTEMPTS." : "INCORRECT GROUPING.";
+      }
+    }
+
+    // --- GAME 3: BLACKOUT (Reflex Test) ---
+    let reflexState = 'idle'; // idle | waiting | ready
+    let reflexTimer = null;
+    let reflexStartTime = 0;
+
+    function handleReflexClick() {
+      const pad = document.getElementById('reflexPad');
+      if (reflexState === 'idle') {
+        reflexState = 'waiting';
+        pad.className = 'reflex-pad waiting';
+        pad.innerHTML = `<strong style="font-size: 1.25rem;">WAIT FOR WHITE...</strong>`;
+        const delay = 1500 + Math.random() * 3000;
+        reflexTimer = setTimeout(() => {
+          reflexState = 'ready';
+          reflexStartTime = performance.now();
+          pad.className = 'reflex-pad ready';
+          pad.innerHTML = `<strong style="font-size: 1.75rem;">CLICK NOW!</strong>`;
+        }, delay);
+      } else if (reflexState === 'waiting') {
+        clearTimeout(reflexTimer);
+        reflexState = 'idle';
+        pad.className = 'reflex-pad';
+        pad.innerHTML = `<strong>TOO EARLY.</strong><span style="font-size:0.8rem; margin-top:0.5rem;">Click to try again.</span>`;
+      } else if (reflexState === 'ready') {
+        const reaction = Math.round(performance.now() - reflexStartTime);
+        reflexState = 'idle';
+        pad.className = 'reflex-pad';
+        if (!appState.bestReflex || reaction < appState.bestReflex) {
+          appState.bestReflex = reaction;
+          saveState();
+        }
+        document.getElementById('bestReflexScore').textContent = appState.bestReflex;
+        pad.innerHTML = `<strong style="font-size: 1.75rem;">${reaction} ms</strong><span style="font-size:0.8rem; margin-top:0.5rem;">Click to test again.</span>`;
+      }
+    }
+
+    /* ==========================================================================
+       8. NAVIGATION, TIMERS & MODALS
+       ========================================================================== */
+    function switchView(viewName) {
+      document.querySelectorAll('.view-section').forEach(sec => sec.classList.remove('active'));
+      document.getElementById(`view-${viewName}`).classList.add('active');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.view === viewName);
+      });
+    }
+
+    function updateCountdownAndDate() {
+      const now = new Date();
+      document.getElementById('currentDateDisplay').textContent = now.toLocaleDateString('en-US', {
+        weekday: 'short', month: 'short', day: 'numeric', year: 'numeric'
+      });
+
+      const tomorrow = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+      const diff = tomorrow - now;
+      const hrs = String(Math.floor(diff / (1000 * 60 * 60))).padStart(2, '0');
+      const mins = String(Math.floor((diff / (1000 * 60)) % 60)).padStart(2, '0');
+      const secs = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
+      document.getElementById('countdownTimer').textContent = `${hrs}:${mins}:${secs}`;
+    }
+
+    function updateStatsUI() {
+      const completedKeys = Object.keys(appState.completedDays).filter(k => appState.completedDays[k].completed);
+      document.getElementById('statCompleted').textContent = completedKeys.length;
+      document.getElementById('statCipherWins').textContent = appState.cipherWins || 0;
+      if (appState.bestReflex) {
+        document.getElementById('bestReflexScore').textContent = appState.bestReflex;
+      }
+
+      // Calculate consecutive streak ending today or yesterday
+      let streak = 0;
+      let checkDay = getTodayDayIndex();
+      if (!appState.completedDays[checkDay]?.completed) {
+        checkDay--;
+      }
+      while (checkDay >= 0 && appState.completedDays[checkDay]?.completed) {
+        streak++;
+        checkDay--;
+      }
+      document.getElementById('statStreak').textContent = streak;
+    }
+
+    function openModal(id) {
+      updateStatsUI();
+      document.getElementById(id).classList.add('open');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    function closeModalOnBackdrop(e, id) {
+      if (e.target.id === id) closeModal(id);
+    }
+
+    function resetAllData() {
+      if (confirm("Reset all streaks, completed challenges, and game stats?")) {
+        localStorage.removeItem('voidDailyState');
+        location.reload();
+      }
+    }
+
+    /* ==========================================================================
+       9. INITIALIZE APP
+       ========================================================================== */
+    loadTodayChallenge();
+    renderArchive();
+    initCipherBoard();
+    renderGridlock();
+    updateStatsUI();
+    updateCountdownAndDate();
+    setInterval(updateCountdownAndDate, 1000);
+  </script>
+</body>
+</html>
